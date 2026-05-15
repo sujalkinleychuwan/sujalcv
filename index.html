@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,22 +56,64 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 #cur-lens.on{opacity:1}
 #cur-lens.on~#cur-dot,#cur-lens.on~#cur-ring{opacity:0}
 
-/* --- NEW: Styles for square preview hover for project rows --- */
+/* ── PROJECT PREVIEW CARD ───────────────────── */
 #cur-lens.project-preview {
-  border-radius: 4px; /* Make it a square/rectangle */
-  width: 280px; /* Adjust size as needed for preview */
-  height: 160px; /* Adjust size as needed for preview (e.g., 16:9 aspect ratio) */
-  border: none; /* Remove border if you want a cleaner look */
-  box-shadow: 0 10px 40px rgba(0,0,0,.25); /* Stronger shadow for distinction */
-  transition: width .2s, height .2s, border-radius .2s, opacity .35s, transform .2s ease-out; /* Add transitions for new properties */
+  border-radius: 12px;
+  width: 460px;
+  height: 320px;
+  border: none;
+  box-shadow: 0 20px 70px rgba(0,0,0,.45), 0 4px 20px rgba(0,0,0,.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width .25s cubic-bezier(.23,1,.32,1),
+              height .25s cubic-bezier(.23,1,.32,1),
+              border-radius .25s,
+              opacity .3s;
 }
 
-/* Ensure the inner content (image) is not scaled up for preview */
+/* Image fills the top portion — NO magnification */
 #cur-lens.project-preview #cur-lens-inner {
-  transform: scale(1) !important; /* Override magnification */
+  transform: scale(1) !important;
+  flex: 1;
+  min-height: 0;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: none;
 }
-/* --- END NEW CURSOR STYLES --- */
 
+/* Impact stat bar at the bottom */
+#cur-lens-stat {
+  background: #0d0d0d;
+  padding: .65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-shrink: 0;
+  border-top: 1px solid #1f1f1f;
+}
+#cur-lens-stat .stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+  animation: statPulse 1.8s ease-in-out infinite;
+}
+@keyframes statPulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.35; transform:scale(.65); }
+}
+#cur-lens-stat .stat-text {
+  font-family: var(--ff-body);
+  font-size: .6rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ── LOADER ──────────────────────────────────── */
 #loader{
@@ -111,7 +151,6 @@ img{display:block;width:100%;height:100%;object-fit:cover}
   content:'';position:absolute;top:0;left:0;height:100%;
   background:var(--paper);width:0%;
 }
-/* Progress dots */
 #loader-dots{
   position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
   display:flex;gap:.55rem;
@@ -212,7 +251,6 @@ nav{
 .about-img:hover .about-img-inner{transform:scale(1.04)}
 .about-img-label{position:absolute;bottom:1.25rem;left:1.25rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .about-img-num{font-family:var(--ff-display);font-size:6rem;font-weight:800;color:rgba(255,255,255,.04);line-height:1}
-/* silhouette icon */
 .silhouette{width:80px;height:80px;opacity:.12}
 .silhouette circle{fill:white}
 .silhouette rect{fill:white}
@@ -226,7 +264,7 @@ nav{
 .proj-row{
   border-top:1px solid var(--rule);padding:1.75rem 0;
   display:grid;grid-template-columns:60px 1fr max-content;gap:2rem;align-items:center;
-  position:relative;overflow:hidden;cursor:none; /* Changed cursor to 'none' to maintain custom cursor */
+  position:relative;overflow:hidden;cursor:none;
 }
 .proj-row::before{
   content:'';position:absolute;inset:0;background:var(--ink);
@@ -242,12 +280,6 @@ nav{
 .proj-tags{font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:.3rem;transition:color .3s}
 .proj-year{font-size:.65rem;color:var(--dim);transition:color .3s}
 
-/* Project lens backgrounds - these are now irrelevant with image previews */
-.proj-row[data-proj="1"] .proj-lens-bg{background:linear-gradient(135deg,#0d0d0d 0%,#1a2a3a 50%,#0a1520 100%)}
-.proj-row[data-proj="2"] .proj-lens-bg{background:linear-gradient(135deg,#0d0d0d 0%,#2a1a0a 50%,#1a0d00 100%)}
-.proj-row[data-proj="3"] .proj-lens-bg{background:linear-gradient(135deg,#0d0d0d 0%,#0a2a1a 50%,#001510 100%)}
-.proj-row[data-proj="4"] .proj-lens-bg{background:linear-gradient(135deg,#0d0d0d 0%,#1a0a2a 50%,#0d0015 100%)}
-
 /* ── EXPERIENCE ──────────────────────────────── */
 .experience{
   padding:6rem 3rem;border-top:1px solid var(--rule);
@@ -257,7 +289,6 @@ nav{
   font-family:var(--ff-display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;
   letter-spacing:-.025em;line-height:1.05;position:sticky;top:6rem;
 }
-.exp-items{}
 .exp-item{padding:2.25rem 0;border-top:1px solid var(--rule)}
 .exp-item-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
 .exp-item-title{font-family:var(--ff-display);font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
@@ -290,42 +321,13 @@ nav{
 .video-wrap{
   aspect-ratio:16/9;background:var(--ink);position:relative;overflow:hidden;cursor:none;
 }
-/* .video-inner{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-} */
- .actual-video{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  border:none;
+.actual-video{
+  position:absolute;top:0;left:0;width:100%;height:100%;border:none;
 }
-
-.video-play-btn{
-  width:76px;height:76px;border:1.5px solid rgba(255,255,255,.25);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  transition:border-color .3s,background .3s;
-}
-.video-play-btn:hover{border-color:white;background:rgba(255,255,255,.05)}
-.video-play-btn svg{fill:rgba(255,255,255,.7);width:22px;height:22px;margin-left:4px}
-.video-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25)}
 .video-grid-lines{
   position:absolute;inset:0;opacity:.04;
   background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
   background-size:60px 60px;
-}
-video.actual-video{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  border:none;
 }
 
 /* ── EDUCATION ───────────────────────────────── */
@@ -403,8 +405,7 @@ footer{
   display:inline-flex;align-items:center;gap:1.1rem;
   margin-top:2rem;
   background:var(--ink);color:var(--paper);
-  padding:1rem 1.5rem 2.2rem 1.1rem; /* extra bottom pad for the V point */
-  /* Classic bookmark: rectangle with V cut from bottom center */
+  padding:1rem 1.5rem 2.2rem 1.1rem;
   clip-path:polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px));
   position:relative;
   transition:transform .35s cubic-bezier(.23,1,.32,1);
@@ -442,7 +443,6 @@ footer{
 }
 .about-img-tilt:hover .about-img-shimmer{opacity:1}
 
-/* Slides */
 .about-slide{
   position:absolute;inset:0;
   clip-path:inset(0 100% 0 0);
@@ -462,22 +462,13 @@ footer{
   width:100%;height:100%;
   display:flex;align-items:center;justify-content:center;
 }
-.slide-placeholder{
-  display:flex;flex-direction:column;align-items:center;gap:.9rem;
-}
-.slide-hint-text{
-  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(255,255,255,.2);font-family:var(--ff-body);
-}
 
-/* Shimmer on hover */
 .about-img-shimmer{
   position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;
   background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,0) 60%);
   transition:opacity .4s;
 }
 
-/* Bottom bar */
 .about-img-bar{
   display:flex;align-items:center;justify-content:space-between;
   padding:.9rem 0 0;
@@ -559,7 +550,7 @@ footer{
 
 <!-- ── HERO ── -->
 <section class="hero" id="home">
-  <div class="hero-eyebrow"><span>Fullstack Developerr &amp; UI/UX Designer</span></div>
+  <div class="hero-eyebrow"><span>Fullstack Developer &amp; UI/UX Designer</span></div>
   <div class="hero-name">
     <div class="ln"><span>SUJAL</span></div>
     <div class="ln"><span>CHUWAN</span></div>
@@ -589,7 +580,6 @@ footer{
     <span class="ticker-item">Adobe XD</span>
     <span class="ticker-item hi">Mobile Dev</span>
     <span class="ticker-item">REST APIs</span>
-    <!-- duplicated for seamless loop -->
     <span class="ticker-item hi">React</span>
     <span class="ticker-item">Spring Boot</span>
     <span class="ticker-item hi">UI/UX</span>
@@ -618,8 +608,6 @@ footer{
       <span class="tag">Adobe XD</span>
       <span class="tag">GSAP</span>
     </div>
-
-    <!-- Location Bookmark -->
     <div class="loc-bookmark reveal" id="locBadge">
       <span class="loc-bookmark-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -633,58 +621,41 @@ footer{
         <span class="loc-bookmark-place">Thimphu, Bhutan</span>
       </div>
     </div>
-
   </div>
+
   <div class="about-img-wrap reveal" id="aboutImgWrap">
-
-    <!-- Tilt wrapper (3D parallax on hover) -->
- <div class="about-img-tilt" id="aboutImgTilt">
-
-  <!-- SLIDE 1 -->
-  <div class="about-slide active" data-index="0">
-    <div class="about-slide-inner">
-      <img src="pic11.png"
-           alt="Sujal"
-           style="width:100%;height:100%;object-fit:cover;">
+    <div class="about-img-tilt" id="aboutImgTilt">
+      <!-- SLIDE 1 -->
+      <div class="about-slide active" data-index="0">
+        <div class="about-slide-inner">
+          <img src="pic11.png" alt="Sujal" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+      <!-- SLIDE 2 -->
+      <div class="about-slide" data-index="1">
+        <div class="about-slide-inner">
+          <img src="pic2.jpg" alt="Sujal" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+      <!-- SLIDE 3 -->
+      <div class="about-slide" data-index="2">
+        <div class="about-slide-inner">
+          <img src="pic3.jpg" alt="Sujal" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+      <div class="about-img-shimmer"></div>
     </div>
-  </div>
-
-  <!-- SLIDE 2 -->
-  <div class="about-slide" data-index="1">
-    <div class="about-slide-inner">
-      <img src="pic2.jpg"
-           alt="Sujal"
-           style="width:100%;height:100%;object-fit:cover;">
-    </div>
-  </div>
-    <!-- SLIDE 3 -->
-  <div class="about-slide" data-index="1">
-    <div class="about-slide-inner">
-      <img src="pic3.jpg"
-           alt="Sujal"
-           style="width:100%;height:100%;object-fit:cover;">
-    </div>
-  </div>
-
-  <!-- Hover shimmer -->
-  <div class="about-img-shimmer"></div>
-
-</div>
-
-    <!-- Bottom bar -->
     <div class="about-img-bar">
-      <span class="about-img-label-name">Sujal Chuwan </span>
+      <span class="about-img-label-name">Sujal Chuwan</span>
       <div class="about-img-controls">
         <div class="about-img-dots">
-
-          <span class="aid" data-target="0"></span>
+          <span class="aid active" data-target="0"></span>
           <span class="aid" data-target="1"></span>
-          <span class="aid" data-target="3"></span>
+          <span class="aid" data-target="2"></span>
         </div>
         <span class="about-img-click">Click to change ↻</span>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -713,56 +684,57 @@ footer{
     <span class="proj-sub reveal">04 Projects</span>
   </div>
 
+  <!-- data-impact = the stat shown in the preview card footer -->
   <div class="proj-row reveal" data-proj="1"
        data-color="linear-gradient(135deg,#0d0d0d,#1a2a3a)"
        data-title="Thrim Dorji Resort"
-       data-image="thirmdorji.png"> <!-- Added data-image -->
+       data-image="thirmdorji.png"
+       data-impact="Increased online bookings by 40%">
     <span class="proj-num">01</span>
     <span class="proj-title">Thrim Dorji Resort Website</span>
     <div class="proj-right">
       <div class="proj-tags">React · Frontend</div>
       <div class="proj-year">2025–Present</div>
     </div>
-    <div class="proj-lens-bg" style="display:none"></div>
   </div>
 
   <div class="proj-row reveal" data-proj="2"
        data-color="linear-gradient(135deg,#0d0d0d,#2a1a0a)"
        data-title="RTA Design Studio"
-       data-image="rta.png"> <!-- Added data-image -->
+       data-image="rta.png"
+       data-impact="Reduced design turnaround by 35%">
     <span class="proj-num">02</span>
     <span class="proj-title">RTA Design Studio App</span>
     <div class="proj-right">
       <div class="proj-tags">React Native · Mobile</div>
       <div class="proj-year">2025</div>
     </div>
-    <div class="proj-lens-bg" style="display:none"></div>
   </div>
 
   <div class="proj-row reveal" data-proj="3"
        data-color="linear-gradient(135deg,#0d0d0d,#0a2a1a)"
        data-title="Truline Pro"
-       data-image="trueline.png"> <!-- Added data-image -->
+       data-image="trueline.png"
+       data-impact="Decreased booking friction by 30%">
     <span class="proj-num">03</span>
     <span class="proj-title">Truline Pro Services</span>
     <div class="proj-right">
       <div class="proj-tags">Full Stack · Lead</div>
       <div class="proj-year">2025</div>
     </div>
-    <div class="proj-lens-bg" style="display:none"></div>
   </div>
 
   <div class="proj-row reveal" data-proj="4"
        data-color="linear-gradient(135deg,#0d0d0d,#1a0a2a)"
        data-title="CAS System"
-       data-image="cas.png"> <!-- Added data-image -->
+       data-image="cas.png"
+       data-impact="Handled 500+ concurrent appointments">
     <span class="proj-num">04</span>
     <span class="proj-title">CAS Counseling System</span>
     <div class="proj-right">
       <div class="proj-tags">Spring Boot · Backend</div>
       <div class="proj-year">2024</div>
     </div>
-    <div class="proj-lens-bg" style="display:none"></div>
   </div>
 
   <div class="proj-row" style="border-bottom:1px solid var(--rule)"></div>
@@ -840,19 +812,14 @@ footer{
   </div>
 </section>
 
-
 <!-- ── VIDEO RESUME ── -->
 <section class="video-section" id="video">
   <div class="video-header">
     <h2 class="video-heading reveal">Video<br>Résumé</h2>
-    <p class="video-note reveal">
-      A 90-second introduction — who I am, what I build, why it matters.
-    </p>
+    <p class="video-note reveal">A 90-second introduction — who I am, what I build, why it matters.</p>
   </div>
-
   <div class="video-wrap reveal">
     <div class="video-grid-lines"></div>
-
     <iframe
       class="actual-video"
       src="https://www.youtube.com/embed/6QaZo0D4pYs?autoplay=1&mute=1&loop=1&playlist=6QaZo0D4pYs"
@@ -947,8 +914,7 @@ footer{
 </footer>
 
 <script>
-// ── LENIS SMOOTH SCROLL (inline polyfill — no external dep) ────────────────
-// Simple smooth scroll without Lenis dependency for reliability
+// ── SMOOTH SCROLL ──────────────────────────────────────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
@@ -971,29 +937,27 @@ const lens   = document.getElementById('cur-lens');
 const lensIn = document.getElementById('cur-lens-inner');
 const glow   = document.getElementById('cur-glow');
 
-let mx=0,my=0,rx=0,ry=0;
+let mx=0, my=0, rx=0, ry=0;
 
 document.addEventListener('mousemove', e => {
   mx = e.clientX; my = e.clientY;
   dot.style.left  = mx+'px'; dot.style.top  = my+'px';
-  lens.style.left = mx+'px'; lens.style.top = my+'px'; // Keep lens tracking mouse
+  lens.style.left = mx+'px'; lens.style.top = my+'px';
   glow.style.left = mx+'px'; glow.style.top = my+'px';
 }, {passive:true});
 
-// ── CLICK GLOW ─────────────────────────────────────────────────────────────
+// Click glow
 document.addEventListener('mousedown', () => {
-  // Dot punches in
   dot.style.transform = 'translate(-50%,-50%) scale(2.2)';
-  // Glow burst
   glow.classList.remove('pop');
-  void glow.offsetWidth; // force reflow to restart animation
+  void glow.offsetWidth;
   glow.classList.add('pop');
 });
 document.addEventListener('mouseup', () => {
   dot.style.transform = 'translate(-50%,-50%) scale(1)';
 });
 
-// ring follows with lag
+// Ring follows with lag
 function animRing(){
   rx += (mx-rx)*.12;
   ry += (my-ry)*.12;
@@ -1002,120 +966,118 @@ function animRing(){
 }
 animRing();
 
-// MODIFIED: Cursor lens behavior for project rows
+// ── PROJECT ROW PREVIEW CARD ───────────────────────────────────────────────
 const projRows = document.querySelectorAll('.proj-row[data-proj]');
+
 projRows.forEach(row => {
-  const imageUrl = row.dataset.image; // Get the image URL from data-image attribute
+  const imageUrl = row.dataset.image || '';
+  const impact   = row.dataset.impact || '';
 
   row.addEventListener('mouseenter', () => {
-    // Add the 'project-preview' class to apply square/rectangular styling
+    // Switch lens to card mode
     lens.classList.add('project-preview');
-    
-    // Set the image as background for the inner lens div
-    lensIn.style.backgroundImage = `url(${imageUrl})`;
-    lensIn.style.backgroundSize = 'cover';       // Ensure the image covers the lens area
-    lensIn.style.backgroundPosition = 'center';  // Center the image within the lens
-    lensIn.innerHTML = '';                       // Clear any existing text content
 
-    lens.classList.add('on'); // Activate the lens visibility
-    dot.style.opacity='0';    // Hide the custom dot cursor
-    ring.style.opacity='0';   // Hide the custom ring cursor
-  });
+    // Fill the image area
+    lensIn.style.backgroundImage    = `url(${imageUrl})`;
+    lensIn.style.backgroundSize     = 'cover';
+    lensIn.style.backgroundPosition = 'center';
+    lensIn.style.transform          = 'scale(1)';
+    lensIn.style.transformOrigin    = 'center';
 
-  row.addEventListener('mousemove', e => {
-    // For a fixed image preview, moving background position is usually not desired.
-    // If you want a slight parallax effect within the preview:
-    // const r = row.getBoundingClientRect();
-    // const px = (e.clientX - r.left) / r.width * 100;
-    // const py = (e.clientY - r.top) / r.height * 100;
-    // lensIn.style.backgroundPosition = px+'% '+py+'%';
+    // Create or update the stat bar
+    let statBar = document.getElementById('cur-lens-stat');
+    if (!statBar) {
+      statBar = document.createElement('div');
+      statBar.id = 'cur-lens-stat';
+      statBar.innerHTML =
+        `<span class="stat-dot"></span>` +
+        `<span class="stat-text">${impact}</span>`;
+      lens.appendChild(statBar);
+    } else {
+      statBar.querySelector('.stat-text').textContent = impact;
+    }
+
+    lens.classList.add('on');
+    dot.style.opacity  = '0';
+    ring.style.opacity = '0';
   });
 
   row.addEventListener('mouseleave', () => {
-    lens.classList.remove('on');           // Deactivate lens visibility
-    lens.classList.remove('project-preview'); // Remove the special class to revert styling
-    lensIn.style.backgroundImage = 'none'; // Clear the background image
-    lensIn.style.backgroundPosition = 'center'; // Reset background position
-    lensIn.style.transform = 'scale(2.5)'; // Reset inner lens magnification to default for other uses
-    dot.style.opacity='1';                 // Show the custom dot cursor
-    ring.style.opacity='1';                // Show the custom ring cursor
+    lens.classList.remove('on', 'project-preview');
+    lensIn.style.backgroundImage = 'none';
+    lensIn.style.transform       = 'scale(2.5)';
+    lensIn.style.transformOrigin = 'center';
+    dot.style.opacity  = '1';
+    ring.style.opacity = '1';
   });
 });
 
 // ── ABOUT IMAGE GALLERY ─────────────────────────────────────────────────────
 const tiltWrap  = document.getElementById('aboutImgTilt');
 const slides    = document.querySelectorAll('.about-slide');
-const dots      = document.querySelectorAll('.aid');
+const dotEls    = document.querySelectorAll('.aid');
 let activeIdx   = 0;
 let isAnimating = false;
+
+// Set first dot active
+dotEls[0].classList.add('active');
 
 function goToSlide(next) {
   if (isAnimating || next === activeIdx) return;
   isAnimating = true;
 
-  const current = slides[activeIdx];
+  const current  = slides[activeIdx];
   const incoming = slides[next];
 
-  // Incoming slides in from right
-  incoming.style.clipPath = 'inset(0 100% 0 0)';
+  incoming.style.clipPath   = 'inset(0 100% 0 0)';
   incoming.classList.add('active');
-  incoming.style.zIndex = '3';
+  incoming.style.zIndex     = '3';
+  incoming.getBoundingClientRect(); // force reflow
 
-  // Force reflow
-  incoming.getBoundingClientRect();
-
-  // Animate incoming in
   incoming.style.transition = 'clip-path .75s cubic-bezier(.77,0,.18,1)';
-  incoming.style.clipPath = 'inset(0 0% 0 0)';
+  incoming.style.clipPath   = 'inset(0 0% 0 0)';
 
-  // Current exits to left
-  current.style.zIndex = '2';
-  current.style.transition = 'clip-path .75s cubic-bezier(.77,0,.18,1)';
-  current.style.clipPath = 'inset(0 0% 0 100%)';
+  current.style.zIndex      = '2';
+  current.style.transition  = 'clip-path .75s cubic-bezier(.77,0,.18,1)';
+  current.style.clipPath    = 'inset(0 0% 0 100%)';
 
-  dots[activeIdx].classList.remove('active');
-  dots[next].classList.add('active');
+  dotEls[activeIdx].classList.remove('active');
+  dotEls[next].classList.add('active');
 
   setTimeout(() => {
     current.classList.remove('active');
-    current.style.clipPath = '';
+    current.style.clipPath   = '';
     current.style.transition = '';
-    current.style.zIndex = '';
+    current.style.zIndex     = '';
     incoming.style.transition = '';
-    incoming.style.zIndex = '';
-    activeIdx = next;
+    incoming.style.zIndex     = '';
+    activeIdx   = next;
     isAnimating = false;
   }, 780);
 }
 
-// Click on image → next slide
 tiltWrap.addEventListener('click', () => {
   goToSlide((activeIdx + 1) % slides.length);
 });
 
-// Click on dots → go to specific slide
-dots.forEach(dot => {
-  dot.addEventListener('click', e => {
+dotEls.forEach(d => {
+  d.addEventListener('click', e => {
     e.stopPropagation();
-    goToSlide(parseInt(dot.dataset.target));
+    goToSlide(parseInt(d.dataset.target));
   });
 });
 
 // ── HOVER TILT (3D PARALLAX) ────────────────────────────────────────────────
-const MAX_TILT = 10; // degrees
+const MAX_TILT = 10;
 let tiltRAF = null;
 let targetRX = 0, targetRY = 0, currentRX = 0, currentRY = 0;
 
 tiltWrap.addEventListener('mousemove', e => {
-  const r = tiltWrap.getBoundingClientRect();
-  const cx = r.left + r.width  / 2;
-  const cy = r.top  + r.height / 2;
-  const dx = (e.clientX - cx) / (r.width  / 2);
-  const dy = (e.clientY - cy) / (r.height / 2);
-
+  const r  = tiltWrap.getBoundingClientRect();
+  const dx = (e.clientX - (r.left + r.width / 2))  / (r.width  / 2);
+  const dy = (e.clientY - (r.top  + r.height / 2)) / (r.height / 2);
   targetRY =  dx * MAX_TILT;
   targetRX = -dy * MAX_TILT;
-
   if (!tiltRAF) animateTilt();
 });
 
@@ -1127,62 +1089,48 @@ tiltWrap.addEventListener('mouseleave', () => {
 function animateTilt() {
   currentRX += (targetRX - currentRX) * 0.1;
   currentRY += (targetRY - currentRY) * 0.1;
-
   tiltWrap.style.transform =
     `perspective(900px) rotateX(${currentRX.toFixed(2)}deg) rotateY(${currentRY.toFixed(2)}deg) scale3d(1.02,1.02,1)`;
 
   if (Math.abs(targetRX - currentRX) > 0.05 || Math.abs(targetRY - currentRY) > 0.05) {
     tiltRAF = requestAnimationFrame(animateTilt);
   } else {
-    // Snap to rest
     currentRX = targetRX; currentRY = targetRY;
-    tiltWrap.style.transform =
-      targetRX === 0 && targetRY === 0
-        ? ''
-        : `perspective(900px) rotateX(${currentRX.toFixed(2)}deg) rotateY(${currentRY.toFixed(2)}deg) scale3d(1.02,1.02,1)`;
+    tiltWrap.style.transform = (targetRX === 0 && targetRY === 0) ? '' :
+      `perspective(900px) rotateX(${currentRX.toFixed(2)}deg) rotateY(${currentRY.toFixed(2)}deg) scale3d(1.02,1.02,1)`;
     tiltRAF = null;
   }
 }
 
-// ── GSAP: Animate location bookmark in ───────────────────────────────────────
-gsap.registerPlugin(ScrollTrigger); // must be first
+// ── GSAP ANIMATIONS ────────────────────────────────────────────────────────
+gsap.registerPlugin(ScrollTrigger);
 
-// ── ABOUT IMAGE GALLERY BADGE ─────────────────────────────────────────────
+// Location badge
 gsap.set('#locBadge', {opacity:0, y:20});
 ScrollTrigger.create({
   trigger:'#about', start:'top 75%', once:true,
   onEnter:() => gsap.to('#locBadge', {opacity:1, y:0, duration:.9, ease:'power3.out', delay:.5})
 });
 
-// ── SECTION SCROLL ANIMATIONS ─────────────────────────────────────────────
-// Each .reveal element animates in freshly when it enters the viewport.
-// Using fromTo so initial state is always guaranteed regardless of CSS.
-
-function scrollReveal(el, extraProps={}, delay=0){
+// Generic reveals
+document.querySelectorAll('.reveal').forEach((el, i) => {
   gsap.fromTo(el,
     { opacity:0, y:55 },
-    { opacity:1, y:0, duration:.95, delay,
+    { opacity:1, y:0, duration:.95, delay:(i % 5) * .07,
       ease:'power3.out',
-      scrollTrigger:{ trigger:el, start:'top 88%', once:true },
-      ...extraProps
+      scrollTrigger:{ trigger:el, start:'top 88%', once:true }
     }
   );
-}
-
-// Generic reveals — stagger within each parent group
-document.querySelectorAll('.reveal').forEach((el,i) => {
-  scrollReveal(el, {}, (i % 5) * .07);
 });
 
-// ── HEADING LINE REVEALS (clip up) ────────────────────────────────────────
+// Heading line reveals
 document.querySelectorAll('.about-heading,.proj-heading,.exp-heading,.skills-heading,.video-heading,.edu-heading,.ach-heading,.contact-heading').forEach(h => {
-  const rawHTML = h.innerHTML;
-  const lines   = rawHTML.split('<br>');
-  if(lines.length > 1){
+  const lines = h.innerHTML.split('<br>');
+  if (lines.length > 1) {
     h.innerHTML = lines.map(l =>
       `<div style="overflow:hidden;display:block"><span class="hline-inner" style="display:block;transform:translateY(110%)">${l}</span></div>`
     ).join('');
-    h.querySelectorAll('.hline-inner').forEach((s,i) => {
+    h.querySelectorAll('.hline-inner').forEach((s, i) => {
       gsap.to(s, {
         y:'0%', duration:1.1, delay:i*.13, ease:'power4.out',
         scrollTrigger:{ trigger:h, start:'top 86%', once:true }
@@ -1191,7 +1139,7 @@ document.querySelectorAll('.about-heading,.proj-heading,.exp-heading,.skills-hea
   }
 });
 
-// ── ABOUT SECTION: left slides from left, image from right ───────────────
+// About section directional slide
 gsap.fromTo('.about-left',
   { opacity:0, x:-40 },
   { opacity:1, x:0, duration:1.1, ease:'power3.out',
@@ -1205,7 +1153,7 @@ gsap.fromTo('.about-img-wrap',
   }
 );
 
-// ── PROJECTS: rows slide up one by one ───────────────────────────────────
+// Project rows
 gsap.utils.toArray('.proj-row[data-proj]').forEach((row, i) => {
   gsap.fromTo(row,
     { opacity:0, y:40 },
@@ -1215,7 +1163,7 @@ gsap.utils.toArray('.proj-row[data-proj]').forEach((row, i) => {
   );
 });
 
-// ── EXPERIENCE items: sequential stagger ─────────────────────────────────
+// Experience items
 gsap.utils.toArray('.exp-item').forEach((item, i) => {
   gsap.fromTo(item,
     { opacity:0, y:35 },
@@ -1225,10 +1173,9 @@ gsap.utils.toArray('.exp-item').forEach((item, i) => {
   );
 });
 
-// ── SKILLS GRID: pop in diagonally ───────────────────────────────────────
+// Skills grid
 gsap.utils.toArray('.skill-card').forEach((card, i) => {
-  const col = i % 3;
-  const row = Math.floor(i / 3);
+  const col = i % 3, row = Math.floor(i / 3);
   gsap.fromTo(card,
     { opacity:0, y:30, scale:.97 },
     { opacity:1, y:0, scale:1, duration:.7, delay:(col + row) * .06, ease:'power3.out',
@@ -1237,7 +1184,7 @@ gsap.utils.toArray('.skill-card').forEach((card, i) => {
   );
 });
 
-// ── VIDEO SECTION: scale reveal ──────────────────────────────────────────
+// Video
 gsap.fromTo('.video-wrap',
   { opacity:0, scale:.97, y:30 },
   { opacity:1, scale:1, y:0, duration:1.1, ease:'power3.out',
@@ -1245,7 +1192,7 @@ gsap.fromTo('.video-wrap',
   }
 );
 
-// ── EDUCATION items ───────────────────────────────────────────────────────
+// Education
 gsap.utils.toArray('.edu-item').forEach((item, i) => {
   gsap.fromTo(item,
     { opacity:0, y:30 },
@@ -1255,7 +1202,7 @@ gsap.utils.toArray('.edu-item').forEach((item, i) => {
   );
 });
 
-// ── ACHIEVEMENT cards: stagger in grid order ──────────────────────────────
+// Achievements
 gsap.utils.toArray('.ach-card').forEach((card, i) => {
   gsap.fromTo(card,
     { opacity:0, y:25 },
@@ -1265,7 +1212,7 @@ gsap.utils.toArray('.ach-card').forEach((card, i) => {
   );
 });
 
-// ── CONTACT: big text scales up from slight blur ──────────────────────────
+// Contact
 gsap.fromTo('.contact-heading',
   { opacity:0, scale:.94, filter:'blur(4px)' },
   { opacity:1, scale:1, filter:'blur(0px)', duration:1.2, ease:'power3.out',
@@ -1274,12 +1221,10 @@ gsap.fromTo('.contact-heading',
 );
 
 // ── LOADER SEQUENCE ────────────────────────────────────────────────────────
-// Each word gets ~1 second of clear visibility. Total ≈ 4.5s → page reveals.
-
-const WORD_IN   = 450;   // slide-in  (ms)
-const WORD_HOLD = 850;   // fully visible (ms)
-const WORD_OUT  = 380;   // slide-out (ms)
-const WORD_STEP = WORD_IN + WORD_HOLD + WORD_OUT; // ≈ 1680ms per word
+const WORD_IN   = 450;
+const WORD_HOLD = 850;
+const WORD_OUT  = 380;
+const WORD_STEP = WORD_IN + WORD_HOLD + WORD_OUT;
 
 const loaderSeq = [
   { id:'lw1', dot:'ld1' },
@@ -1287,10 +1232,8 @@ const loaderSeq = [
   { id:'lw3', dot:'ld3' },
   { id:'lw4', dot:'ld4' },
 ];
-const TOTAL_LOADER = WORD_STEP * loaderSeq.length; // ≈ 6.7s but last word stays
-const PAGE_REVEAL  = WORD_STEP * 3 + WORD_IN + WORD_HOLD + 250; // after Hello holds
+const PAGE_REVEAL = WORD_STEP * 3 + WORD_IN + WORD_HOLD + 250;
 
-// Progress bar sweeps across full duration
 gsap.to('#loader-bar', { width:'100%', duration: PAGE_REVEAL/1000, ease:'linear' });
 
 loaderSeq.forEach((item, i) => {
@@ -1300,15 +1243,11 @@ loaderSeq.forEach((item, i) => {
   const tOut   = tIn + WORD_IN + WORD_HOLD;
   const isLast = i === loaderSeq.length - 1;
 
-  // ① Activate progress dot
   setTimeout(() => dotEl.classList.add('active'), tIn);
-
-  // ② Slide word UP into view
   setTimeout(() => {
     gsap.to(wordEl, { opacity:1, y:0, duration: WORD_IN/1000, ease:'power3.out' });
   }, tIn);
 
-  // ③ Slide word UP out (skip for last — it stays until revealPage)
   if (!isLast) {
     setTimeout(() => {
       gsap.to(wordEl, { opacity:0, y:-60, duration: WORD_OUT/1000, ease:'power2.in' });
@@ -1317,30 +1256,24 @@ loaderSeq.forEach((item, i) => {
   }
 });
 
-// ④ Reveal the page after "Hello." has been shown
 setTimeout(revealPage, PAGE_REVEAL);
 
-function revealPage(){
-  // Loader splits out
+function revealPage() {
   gsap.to('#loader', {
     y:'-100%', duration:.9, delay:.3, ease:'power3.inOut',
-    onComplete:()=>{ document.getElementById('loader').style.display='none'; }
+    onComplete:() => { document.getElementById('loader').style.display='none'; }
   });
-  // Nav in
-  gsap.to('nav',{opacity:1, duration:.7, delay:.7, ease:'power2.out'});
-  // Hero text
-  document.querySelectorAll('.hero-name .ln span').forEach((s,i)=>{
-    gsap.to(s,{y:'0%', duration:1, delay:.8+i*.15, ease:'power4.out'});
+  gsap.to('nav', { opacity:1, duration:.7, delay:.7, ease:'power2.out' });
+  document.querySelectorAll('.hero-name .ln span').forEach((s, i) => {
+    gsap.to(s, { y:'0%', duration:1, delay:.8+i*.15, ease:'power4.out' });
   });
-  gsap.to('.hero-eyebrow span',{y:'0%', duration:.8, delay:.65, ease:'power3.out'});
-  gsap.to('.hero-role, .hero-scroll',{opacity:1, y:0, duration:.8, delay:1.1, ease:'power3.out'});
-  gsap.to('.hero-year',{opacity:1, duration:.7, delay:1.2});
-  gsap.to('.hero-location span',{y:'0%', duration:.8, delay:.9, ease:'power3.out'});
+  gsap.to('.hero-eyebrow span', { y:'0%', duration:.8, delay:.65, ease:'power3.out' });
+  gsap.to('.hero-role, .hero-scroll', { opacity:1, y:0, duration:.8, delay:1.1, ease:'power3.out' });
+  gsap.to('.hero-year', { opacity:1, duration:.7, delay:1.2 });
+  gsap.to('.hero-location span', { y:'0%', duration:.8, delay:.9, ease:'power3.out' });
 }
 
-// init hero opacity
-gsap.set(['.hero-role','.hero-scroll','.hero-year'], {opacity:0, y:15});
-
+gsap.set(['.hero-role', '.hero-scroll', '.hero-year'], { opacity:0, y:15 });
 </script>
 </body>
 </html>
