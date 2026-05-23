@@ -681,7 +681,7 @@ footer{
 <section class="projects" id="projects">
   <div class="proj-header">
     <h2 class="proj-heading reveal">Selected<br>Work</h2>
-    <span class="proj-sub reveal">04 Projects</span>
+    <span class="proj-sub reveal">05 Projects</span>
   </div>
 
   <!-- data-impact = the stat shown in the preview card footer -->
@@ -689,7 +689,8 @@ footer{
        data-color="linear-gradient(135deg,#0d0d0d,#1a2a3a)"
        data-title="Thrim Dorji Resort"
        data-image="thirmdorji.png"
-       data-impact="Increased online bookings by 40%">
+       data-impact="Increased online bookings by 40%"
+       data-url="https://www.figma.com/design/8Jgh0ZUENiE8kgkeICwIAz/Thim-Dorji?node-id=1049-6653&t=vTXWkB6Yfy7GLXJN-1">
     <span class="proj-num">01</span>
     <span class="proj-title">Thrim Dorji Resort Website</span>
     <div class="proj-right">
@@ -728,12 +729,27 @@ footer{
        data-color="linear-gradient(135deg,#0d0d0d,#1a0a2a)"
        data-title="CAS System"
        data-image="cas.png"
-       data-impact="Handled 500+ concurrent appointments">
+       data-impact="Handled 500+ concurrent appointments"
+       data-url="https://www.figma.com/design/NteuF6hHvg4XWNCYI6KW1D/CAS?node-id=0-1&t=NisXpOBbY46g3pkS-1">
     <span class="proj-num">04</span>
     <span class="proj-title">CAS Counseling System</span>
     <div class="proj-right">
       <div class="proj-tags">Spring Boot · Backend</div>
       <div class="proj-year">2024</div>
+    </div>
+  </div>
+
+  <div class="proj-row reveal" data-proj="5"
+       data-color="linear-gradient(135deg,#0d0d0d,#1a0f05)"
+       data-title="Cafeteria Website"
+       data-image="coffee.png"
+       data-impact="Immersive coffee brand experience"
+       data-url="https://www.figma.com/design/ZlZ0YAr7HfKzB0ytEokCvo/Untitled?node-id=0-1&t=AXsBYgnOuSfmrFtW-1">
+    <span class="proj-num">05</span>
+    <span class="proj-title">Cafeteria — Coffee Brand Website</span>
+    <div class="proj-right">
+      <div class="proj-tags">UI/UX · Figma</div>
+      <div class="proj-year">2025</div>
     </div>
   </div>
 
@@ -1275,6 +1291,13 @@ function revealPage() {
 }
 
 gsap.set(['.hero-role', '.hero-scroll', '.hero-year'], { opacity:0, y:15 });
+
+// ── PROJECT ROW CLICK NAVIGATION ──────────────────────────────────────────
+document.querySelectorAll('.proj-row[data-url]').forEach(row => {
+  row.addEventListener('click', () => {
+    window.open(row.dataset.url, '_blank');
+  });
+});
 </script>
 </body>
 </html>
